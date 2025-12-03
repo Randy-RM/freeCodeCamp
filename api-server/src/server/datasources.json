@@ -2,7 +2,11 @@
   "db": {
     "name": "db",
     "connector": "mongodb",
-    "allowExtendedOperators": true
+    "url": "mongodb://localhost:27017/freecodecamp",
+    "allowExtendedOperators": true,
+    "useUnifiedTopology": true,
+    "ssl": false,
+    "connectTimeoutMS": 10000
   },
   "mail": {
     "name": "mail",

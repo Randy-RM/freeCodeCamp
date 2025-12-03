@@ -35,7 +35,17 @@ const authUser = {
   username: 'developmentuser',
   about: '',
   name: 'Development User',
+  gender: 'Lorem Ipsum',
+  codeTime: 'Lorem Ipsum',
+  fieldOfStudy: 'Lorem Ipsum',
+  levelOfStudy: 'Lorem Ipsum',
+  employedWhere: 'Lorem Ipsum',
+  sinceWhen: 'Lorem Ipsum',
+  position: 'Lorem Ipsum',
   location: '',
+  currentsSuperBlock: [],
+  role: '',
+  userGroup: [],
   picture: defaultUserImage,
   acceptedPrivacyTerms: envVariables.includes('--unset-privacy-terms')
     ? null
@@ -97,7 +107,17 @@ const blankUser = {
   username: 'twaha',
   about: '',
   name: 'Development User',
+  gender: 'Lorem Ipsum',
+  codeTime: 'Lorem Ipsum',
+  fieldOfStudy: 'Lorem Ipsum',
+  levelOfStudy: 'Lorem Ipsum',
+  employedWhere: 'Lorem Ipsum',
+  sinceWhen: 'Lorem Ipsum',
+  position: 'Lorem Ipsum',
   location: '',
+  currentsSuperBlock: [],
+  role: '',
+  userGroup: [],
   picture: defaultUserImage,
   acceptedPrivacyTerms: true,
   sendQuincyEmail: false,
@@ -145,63 +165,67 @@ const blankUser = {
   emailVerifyTTL: null
 };
 
-MongoClient.connect(MONGOHQ_URL, { useNewUrlParser: true }, (err, client) => {
-  handleError(err, client);
+MongoClient.connect(
+  MONGOHQ_URL,
+  { useNewUrlParser: true, useUnifiedTopology: true },
+  (err, client) => {
+    handleError(err, client);
 
-  log('Connected successfully to mongo');
+    log('Connected successfully to mongo');
 
-  const db = client.db('freecodecamp');
-  const user = db.collection('user');
+    const db = client.db('freeCodeCamp');
+    const user = db.collection('user');
 
-  if (process.argv[2] === 'certUser') {
-    user.deleteMany(
-      {
-        _id: {
-          $in: [
-            ObjectId('5fa2db00a25c1c1fa49ce067'),
-            ObjectId('5bd30e0f1caf6ac3ddddddb5'),
-            ObjectId('5bd30e0f1caf6ac3ddddddb9')
-          ]
+    if (process.argv[2] === 'certUser') {
+      user.deleteMany(
+        {
+          _id: {
+            $in: [
+              ObjectId('5fa2db00a25c1c1fa49ce067'),
+              ObjectId('5bd30e0f1caf6ac3ddddddb5'),
+              ObjectId('5bd30e0f1caf6ac3ddddddb9')
+            ]
+          }
+        },
+        err => {
+          handleError(err, client);
+
+          try {
+            user.insertOne(fullyCertifiedUser);
+            user.insertOne(blankUser);
+          } catch (e) {
+            handleError(e, client);
+          } finally {
+            log('local auth user seed complete');
+            client.close();
+          }
         }
-      },
-      err => {
-        handleError(err, client);
+      );
+    } else {
+      user.deleteMany(
+        {
+          _id: {
+            $in: [
+              ObjectId('5fa2db00a25c1c1fa49ce067'),
+              ObjectId('5bd30e0f1caf6ac3ddddddb5'),
+              ObjectId('5bd30e0f1caf6ac3ddddddb9')
+            ]
+          }
+        },
+        err => {
+          handleError(err, client);
 
-        try {
-          user.insertOne(fullyCertifiedUser);
-          user.insertOne(blankUser);
-        } catch (e) {
-          handleError(e, client);
-        } finally {
-          log('local auth user seed complete');
-          client.close();
+          try {
+            user.insertOne(authUser);
+            user.insertOne(blankUser);
+          } catch (e) {
+            handleError(e, client);
+          } finally {
+            log('local auth user seed complete');
+            client.close();
+          }
         }
-      }
-    );
-  } else {
-    user.deleteMany(
-      {
-        _id: {
-          $in: [
-            ObjectId('5fa2db00a25c1c1fa49ce067'),
-            ObjectId('5bd30e0f1caf6ac3ddddddb5'),
-            ObjectId('5bd30e0f1caf6ac3ddddddb9')
-          ]
-        }
-      },
-      err => {
-        handleError(err, client);
-
-        try {
-          user.insertOne(authUser);
-          user.insertOne(blankUser);
-        } catch (e) {
-          handleError(e, client);
-        } finally {
-          log('local auth user seed complete');
-          client.close();
-        }
-      }
-    );
+      );
+    }
   }
-});
+);
