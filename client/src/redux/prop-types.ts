@@ -1,3 +1,4 @@
+// import { NumberQuestionOptions } from 'inquirer';
 import PropTypes from 'prop-types';
 import { HandlerProps } from 'react-reflex';
 import { SuperBlocks } from '../../../config/certification-settings';
@@ -55,7 +56,32 @@ export const UserPropType = PropTypes.shape({
   theme: PropTypes.string,
   twitter: PropTypes.string,
   username: PropTypes.string,
-  website: PropTypes.string
+  website: PropTypes.string,
+  gender: PropTypes.string,
+  phone: PropTypes.string,
+  whatsapp: PropTypes.string,
+  codeTime: PropTypes.string,
+  fieldOfStudy: PropTypes.string,
+  levelOfStudy: PropTypes.string,
+  employedWhere: PropTypes.string,
+  sinceWhen: PropTypes.string,
+  position: PropTypes.string,
+  currentsSuperBlock: PropTypes.arrayOf(
+    PropTypes.shape({
+      superBlockName: PropTypes.string,
+      superBlockTranslatedName: PropTypes.string,
+      superBlockDashedName: PropTypes.string,
+      blockName: PropTypes.string,
+      blockDashedName: PropTypes.string,
+      isCurrentBlockCompleted: PropTypes.bool,
+      superBlockPath: PropTypes.string,
+      currentChallengeId: PropTypes.string,
+      totalChallenges: PropTypes.number,
+      totalCompletedChallenges: PropTypes.number
+    })
+  ),
+  role: PropTypes.string,
+  userGroup: PropTypes.arrayOf(PropTypes.string)
 });
 
 export const CurrentCertsPropType = PropTypes.arrayOf(
@@ -142,6 +168,24 @@ export type ChallengeWithCompletedNode = {
   order: number;
   superBlock: SuperBlocks;
   title: string;
+};
+
+export type CurrentChallengeNode = {
+  node: {
+    challenge: {
+      block: string;
+      challengeType: number;
+      dashedName: string;
+      fields: {
+        blockName: string;
+        slug: string;
+      };
+      id: string;
+      order: number;
+      superBlock: SuperBlocks;
+      title: string;
+    };
+  };
 };
 
 export type ChallengeNode = {
@@ -275,6 +319,18 @@ export type User = {
   website: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   yearsTopContributor: any[];
+  gender: string;
+  phone: string;
+  whatsapp: string;
+  codeTime: string;
+  fieldOfStudy: string;
+  levelOfStudy: string;
+  employedWhere: string;
+  sinceWhen: string;
+  position: string;
+  currentsSuperBlock: CurrentSuperBlock[];
+  role: string;
+  userGroup: string[];
 } & ClaimedCertifications;
 
 export type ProfileUI = {
@@ -343,6 +399,23 @@ export type Portfolio = {
   description?: string;
 };
 
+export type CurrentSuperBlock = {
+  superBlockName?: string;
+  superBlockTranslatedName?: string;
+  superBlockDashedName?: string;
+  blockName?: string;
+  blockDashedName?: string;
+  isCurrentBlockCompleted?: boolean;
+  superBlockPath?: string;
+  currentChallengeId?: string;
+  totalChallenges?: number;
+  totalCompletedChallenges?: number;
+};
+
+export type CurrentsSuperBlockList = {
+  currentsSuperBlock?: CurrentSuperBlock[];
+};
+
 export type FileKeyChallenge = {
   contents: string;
   ext: Ext;
@@ -375,4 +448,139 @@ export interface UserFetchState {
   complete: boolean;
   errored: boolean;
   error: string | null;
+}
+
+export type Member = {
+  id: string;
+  email: string;
+  name: string;
+  gender: string;
+  currentsSuperBlock: CurrentSuperBlock[];
+  groups: string[];
+  createAt: string;
+  phone: string;
+  whatsapp: string;
+  location: string;
+  role: string;
+};
+
+export type UserList = {
+  userList: Member[];
+  totalPages: number;
+  currentPage: number;
+  countUsers: number;
+};
+export type Group = {
+  id: string;
+  userGroupName: string;
+};
+export type GroupList = {
+  userGroupList: Group[];
+  totalPages: number;
+  currentPage: number;
+  countUsers: number;
+};
+
+export interface MemberProps {
+  member?: Member;
+  returnToTable: () => void;
+}
+
+export type MoodleUser = {
+  id: number;
+  email: string;
+};
+
+export type MoodleCourse = {
+  id: number;
+  displayname: string;
+  progress: number;
+};
+
+export type UserRole = {
+  id: string;
+  userRoleName: string;
+};
+export type RoleList = {
+  userRoleList: UserRole[];
+  totalPages: number;
+  currentPage: number;
+  countUsers: number;
+};
+
+export interface GetMembersParams {
+  currentPage: number;
+  groupMembers: string;
+  memberNameToSearch: string;
+  setMembers: (members: Member[]) => void;
+  setAllDataMembers: (allData: Member[]) => void;
+  setCountUsers: (count: number) => void;
+  setIsLoadingMember: (isLoading: boolean) => void;
+  setTotalPages: (totalPages: number) => void;
+  setCurrentPage: (currentPage: number) => void;
+  totalPages: number;
+}
+
+export interface GetAllGroupsParams {
+  currentPage: number;
+  setGroups: (groups: { id: string; userGroupName: string }[]) => void;
+}
+
+export interface AddUserParams {
+  event: React.ChangeEvent<HTMLInputElement>;
+  groupName: string;
+  userId: string[];
+  setCountMemberGroupUpdate: (count: number) => void;
+  countMemberGroupUpdate: number;
+  setupdating: (status: { isAddedStatus: boolean; message: string }) => void;
+}
+
+export interface ProgramationCourses {
+  isAvailable: boolean;
+  sameTab?: boolean;
+  external?: boolean;
+  description?: string;
+  title: string;
+  icon?: string;
+  sponsorIcon?: string;
+  badgeIcon?: string;
+  alt?: string;
+  buttonText?: string;
+  link?: string;
+  cardType?: string;
+  createAt?: Date | string | number;
+  duration: string | number;
+  language?: string;
+  level?: string;
+  type: string;
+  specification?: string;
+  enrolementCount?: number;
+  author?: string;
+  asset: string;
+}
+
+export type RequestResponseModel = {
+  success: boolean;
+  message: string;
+  request: string;
+};
+
+export interface ResponseRaven {
+  success: boolean;
+  data: [];
+  error: string;
+}
+
+export interface EnrollmentStat {
+  period: string;
+  count: number;
+  year: number;
+  month: number;
+}
+
+export interface YearFilterProps {
+  filteredYear: number;
+  onYearChange: (year: number) => void;
+  startYear?: number;
+  numberOfYears?: number;
 }

@@ -1,0 +1,45 @@
+.admin-profile-bar {
+  margin: 0;
+}
+
+.margin-0 {
+  margin-right: 0px;
+  margin-left: 0px;
+}
+
+.padding-0 {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+.admin-profil-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.profile-name {
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.img-profile {
+  height: 2.5rem;
+  width: 2.5rem;
+  vertical-align: middle;
+  border-style: none;
+  overflow-clip-margin: content-box;
+  overflow: clip;
+}
+
+.rounded-circle {
+  border-radius: 50% !important;
+}
+
+.admin-default-layout {
+  min-height: calc(100vh - 73px);
+  background: #f8f9fa;
+}

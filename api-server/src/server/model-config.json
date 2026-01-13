@@ -62,5 +62,29 @@
   "WebhookToken": {
     "dataSource": "db",
     "public": false
+  },
+  "userGroup": {
+    "dataSource": "db",
+    "public": true
+  },
+  "userRole": {
+    "dataSource": "db",
+    "public": true
+  },
+  "RavenCourse": {
+    "dataSource": "db",
+    "public": true
+  },
+  "ravenDataCourse": {
+    "dataSource": "db",
+    "public": true
+  },
+  "KadeaCourse": {
+    "dataSource": "db",
+    "public": true
+  },
+  "EnrolementHistory": {
+    "dataSource": "db",
+    "public": true
   }
 }
